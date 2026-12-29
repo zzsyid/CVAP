@@ -1,0 +1,9 @@
+# CPU replay, scoring, profiling primitives, and unit tests
+numpy>=1.24
+pandas>=1.5
+scipy>=1.10
+scikit-image>=0.20
+Pillow>=9.1
+PyYAML>=6
+tqdm>=4.60
+soundfile>=0.12

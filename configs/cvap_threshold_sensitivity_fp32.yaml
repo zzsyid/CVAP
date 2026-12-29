@@ -1,0 +1,30 @@
+# Frozen Xception: use the validation-selected controls on both D and V.
+seed: 7
+device: cuda:0
+io:
+  max_frames: 32
+  frame_stride: 1
+  image_size: null
+  save_attacked: false
+  path_map: []
+evaluation:
+  fake_label: 1
+  real_label: 0
+  fake_threshold: 0.5
+  max_clips: null
+stress_defaults:
+  random_gaussian_visual:
+    seed: 7
+  audio_lowpass_matched:
+    cutoff_hz: 5500
+tiers:
+  medium:
+    fingerprint_suppression: {cutoff_ratio: 0.34, attenuation: 0.06}
+    random_gaussian_visual: {noise_std: 1.0}
+  high:
+    fingerprint_suppression: {cutoff_ratio: 0.42, attenuation: 0.03}
+    random_gaussian_visual: {noise_std: 1.5}
+stress_tests:
+  - {name: fingerprint_suppression, modality: V}
+  - {name: random_gaussian_visual, modality: V}
+  - {name: audio_lowpass_matched, modality: A}

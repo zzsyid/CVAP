@@ -1,0 +1,43 @@
+# Validation-set Gaussian nuisance family for perceptual matching.
+seed: 7
+device: cuda:0
+
+io:
+  max_frames: 32
+  frame_stride: 1
+  image_size: null
+  save_attacked: false
+  path_map: []
+
+evaluation:
+  fake_label: 1
+  real_label: 0
+  fake_threshold: 0.5
+  max_clips: null
+
+extras_metrics:
+  - arcface_id
+  - lpips
+
+stress_defaults:
+  random_gaussian_visual:
+    seed: 7
+
+tiers:
+  s05:
+    random_gaussian_visual: {noise_std: 0.5}
+  s10:
+    random_gaussian_visual: {noise_std: 1.0}
+  s15:
+    random_gaussian_visual: {noise_std: 1.5}
+  s20:
+    random_gaussian_visual: {noise_std: 2.0}
+  s25:
+    random_gaussian_visual: {noise_std: 2.5}
+  s30:
+    random_gaussian_visual: {noise_std: 3.0}
+  s50:
+    random_gaussian_visual: {noise_std: 5.0}
+
+stress_tests:
+  - {name: random_gaussian_visual, modality: V}

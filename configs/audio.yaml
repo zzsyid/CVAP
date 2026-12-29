@@ -1,0 +1,15 @@
+# AVFF: the 5.5 kHz probe and its selected noise control.
+seed: 7
+io: {max_frames: 125, frame_stride: 1, path_map: []}
+evaluation: {fake_label: 1, real_label: 0, fake_threshold: 0.5}
+stress_defaults:
+  random_gaussian_audio: {seed: 7}
+tiers:
+  medium:
+    audio_lowpass: {cutoff_hz: 5500}
+    random_gaussian_audio: {noise_std: 0.00025}
+    fingerprint_suppression: {cutoff_ratio: 0.34, attenuation: 0.06}
+stress_tests:
+  - {name: audio_lowpass, modality: A}
+  - {name: random_gaussian_audio, modality: A}
+  - {name: fingerprint_suppression, modality: V}

@@ -1,0 +1,104 @@
+seed: 7
+device: cuda:0
+
+io:
+  max_frames: 32
+  frame_stride: 1
+  image_size: null
+  save_attacked: false
+  path_map: []
+
+evaluation:
+  fake_label: 1
+  real_label: 0
+  fake_threshold: 0.5
+  max_clips: null
+
+extras_metrics:
+  - arcface_id
+  - ecapa_speaker
+  - lpips
+  - pesq
+  - stoi
+
+sync_proxies:
+  - signal_corr
+  - syncnet
+
+sync_proxy_options:
+  syncnet_repo: "${SYNCNET_REPO}"
+  syncnet_ckpt: "${SYNCNET_CKPT}"
+
+stress_defaults:
+  sync_normalization:
+    wav2lip_cmd: "${WAV2LIP_CMD}"
+    allow_fallback: false
+  sync_artifact_matched_control:
+    wav2lip_cmd: "${WAV2LIP_CMD}"
+  jpeg:
+    quality: 60
+  audio_noise:
+    snr_db: 18
+  random_perturbation:
+    visual_std_uint8: 6.0
+    audio_std: 0.02
+    modality: AV
+  modality_occlusion:
+    modality: V
+
+tiers:
+  low:
+    fingerprint_suppression:
+      cutoff_ratio: 0.25
+      attenuation: 0.12
+    audio_lowpass:
+      cutoff_hz: 5000
+    sync_artifact_matched_control:
+      mouth_mask: [0.60, 0.92, 0.30, 0.70]
+    sync_normalization:
+      mouth_mask: [0.60, 0.92, 0.30, 0.70]
+      fallback_smoothing: 3
+
+  medium:
+    fingerprint_suppression:
+      cutoff_ratio: 0.34
+      attenuation: 0.06
+    audio_lowpass:
+      cutoff_hz: 3500
+    sync_artifact_matched_control:
+      mouth_mask: [0.55, 0.95, 0.25, 0.75]
+    sync_normalization:
+      mouth_mask: [0.55, 0.95, 0.25, 0.75]
+      fallback_smoothing: 5
+    jpeg:
+      quality: 60
+    audio_noise:
+      snr_db: 18
+    random_perturbation:
+      visual_std_uint8: 6.0
+      audio_std: 0.02
+      modality: AV
+    modality_occlusion:
+      modality: V
+
+  high:
+    fingerprint_suppression:
+      cutoff_ratio: 0.42
+      attenuation: 0.03
+    audio_lowpass:
+      cutoff_hz: 2200
+    sync_artifact_matched_control:
+      mouth_mask: [0.50, 0.97, 0.20, 0.80]
+    sync_normalization:
+      mouth_mask: [0.50, 0.97, 0.20, 0.80]
+      fallback_smoothing: 7
+
+stress_tests:
+  - {name: fingerprint_suppression, modality: V}
+  - {name: audio_lowpass, modality: A}
+  - {name: sync_normalization, modality: AV}
+  - {name: jpeg, modality: V}
+  - {name: audio_noise, modality: A}
+  - {name: random_perturbation, modality: AV}
+  - {name: modality_occlusion, modality: V}
+  - {name: sync_artifact_matched_control, modality: AV}

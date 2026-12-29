@@ -1,0 +1,7 @@
+-r requirements-models.txt
+lpips
+insightface
+onnxruntime
+speechbrain
+pesq
+pystoi

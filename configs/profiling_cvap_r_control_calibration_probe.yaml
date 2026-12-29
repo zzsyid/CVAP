@@ -1,0 +1,29 @@
+# Validation-set quality reference for the medium fingerprint probe.
+seed: 7
+device: cuda:0
+
+io:
+  max_frames: 32
+  frame_stride: 1
+  image_size: null
+  save_attacked: false
+  path_map: []
+
+evaluation:
+  fake_label: 1
+  real_label: 0
+  fake_threshold: 0.5
+  max_clips: null
+
+extras_metrics:
+  - arcface_id
+  - lpips
+
+tiers:
+  medium:
+    fingerprint_suppression:
+      cutoff_ratio: 0.34
+      attenuation: 0.06
+
+stress_tests:
+  - {name: fingerprint_suppression, modality: V}
